@@ -1,0 +1,7 @@
+flowchart LR
+A{Sağlık engeli?} -- Evet --> R1[Alınamaz]
+A -- Hayır --> B{Mazeretsiz >= 2?}
+B -- Evet --> R2[Alınamaz]
+B -- Hayır --> C{Katılım < %70?}
+C -- Evet --> R3[Yalnız yedek]
+C -- Hayır --> R4[İlk 11 veya yedek]

@@ -1,0 +1,17 @@
+flowchart LR
+AN[Antrenör]
+SS[Sağlık Sorumlusu]
+TD[Teknik Direktör]
+OY[Oyuncu]
+S0(("0<br/>Antrenman ve<br/>Kadro Sistemi"))
+AN -- "oyuncu, antrenman ve maç bilgisi" --> S0
+AN -- "yoklama bilgisi" --> S0
+SS -- "sağlık bilgisi" --> S0
+AN -- "kadro seçimi" --> S0
+TD -- "onay / red kararı" --> S0
+S0 -- "uygunluk uyarısı, onay sonucu" --> AN
+S0 -- "onay bekleyen kadro" --> TD
+S0 -- "aktif sağlık listesi" --> SS
+S0 -- "katılım özeti" --> AN
+S0 -- "uygunluk raporu" --> TD
+S0 -- "onaylı kadro listesi" --> OY

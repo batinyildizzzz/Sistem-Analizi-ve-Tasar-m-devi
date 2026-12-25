@@ -1,0 +1,51 @@
+erDiagram
+OYUNCU ||--o{ KATILIM : "yoklanır"
+ANTRENMAN ||--o{ KATILIM : "içerir"
+OYUNCU ||--o{ SAGLIK_KAYDI : "sahiptir"
+OYUNCU ||--o{ KADRO : "seçilir"
+MAC ||--o{ KADRO : "oluşur"
+OYUNCU {
+int oyuncu_id PK
+string ad_soyad
+date dogum_tarihi
+string mevki
+int forma_no UK
+string telefon
+int aktif
+}
+ANTRENMAN {
+int antrenman_id PK
+date tarih
+string saat
+string saha
+string antrenman_turu
+}
+KATILIM {
+int antrenman_id PK, FK
+int oyuncu_id PK, FK
+string katilim_durumu
+string aciklama
+}
+SAGLIK_KAYDI {
+int saglik_id PK
+int oyuncu_id FK
+date baslangic_tarihi
+date bitis_tarihi
+string tani_notu
+int oynayamaz
+}
+MAC {
+int mac_id PK
+date mac_tarihi
+string rakip
+string mac_yeri
+string mac_turu
+string kadro_durumu
+date onay_tarihi
+string red_nedeni
+}
+KADRO {
+int mac_id PK, FK
+int oyuncu_id PK, FK
+string kadro_rolu
+}

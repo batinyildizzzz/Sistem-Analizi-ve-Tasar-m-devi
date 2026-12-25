@@ -1,0 +1,15 @@
+flowchart TD
+A([Başla]) --> B[/Maç, oyuncu, rol gir/]
+B --> C{Kadro kilitli mi?}
+C -- Evet --> X[/Red: kadro kilitli/] --> Z([Bitir])
+C -- Hayır --> D{Sağlık engeli var mı?}
+D -- Evet --> Y[/Red: sağlık engeli/] --> Z
+D -- Hayır --> E{Mazeretsiz >= 2 mi?}
+E -- Evet --> W[/Red: devamsızlık/] --> Z
+E -- Hayır --> F{Katılım < %70 ve rol ilk 11 mi?}
+F -- Evet --> V[/Red: yalnız yedek/] --> Z
+F -- Hayır --> G{Kadroda 18 kişi var mı?}
+G -- Evet --> U[/Red: kadro dolu/] --> Z
+G -- Hayır --> H{Rol ilk 11 ve 11 kişi dolu mu?}
+H -- Evet --> T[/Red: ilk 11 dolu/] --> Z
+H -- Hayır --> I[Oyuncuyu kadroya kaydet] --> Z

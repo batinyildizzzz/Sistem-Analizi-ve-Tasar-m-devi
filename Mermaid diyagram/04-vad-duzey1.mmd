@@ -1,0 +1,37 @@
+flowchart LR
+P5([5.0 Raporlama])
+P5 -- "katılım özeti" --> AN5o[Antrenör]
+P5 -- "uygunluk raporu" --> TD5o[Teknik Direktör]
+P5 -- "onaylı kadro listesi" --> OY5o[Oyuncu]
+R51[(D1 Oyuncular)] -- "oyuncu" --> P5
+R52[(D2 Antrenmanlar)] -- "antrenman tarihi" --> P5
+R53[(D3 Katılımlar)] -- "katılım" --> P5
+R54[(D4 Sağlık Kayıtları)] -- "sağlık engeli" --> P5
+R55[(D5 Maç ve Kadro)] -- "maç ve kadro" --> P5
+P4([4.0 Kadro ve Onay])
+AN4i[Antrenör] -- "kadro seçimi" --> P4
+TD4i[Teknik Direktör] -- "onay / red kararı" --> P4
+P4 -- "uygunluk uyarısı, onay sonucu" --> AN4o[Antrenör]
+P4 -- "onay bekleyen kadro" --> TD4o[Teknik Direktör]
+R41[(D1 Oyuncular)] -- "oyuncu, mevki" --> P4
+R42[(D2 Antrenmanlar)] -- "antrenman tarihi" --> P4
+R43[(D3 Katılımlar)] -- "yoklama geçmişi" --> P4
+R44[(D4 Sağlık Kayıtları)] -- "sağlık engeli" --> P4
+R45[(D5 Maç ve Kadro)] -- "maç, kadro durumu" --> P4
+P4 -- "kadro ve onay durumu" --> W45[(D5 Maç ve Kadro)]
+P3([3.0 Sağlık Takibi])
+SS3i[Sağlık Sorumlusu] -- "sağlık bilgisi" --> P3
+P3 -- "aktif sağlık listesi" --> SS3o[Sağlık Sorumlusu]
+R31[(D1 Oyuncular)] -- "oyuncu" --> P3
+R34[(D4 Sağlık Kayıtları)] -- "açık kayıt" --> P3
+P3 -- "sağlık kaydı" --> W34[(D4 Sağlık Kayıtları)]
+P2([2.0 Yoklama])
+AN2i[Antrenör] -- "yoklama bilgisi" --> P2
+R21[(D1 Oyuncular)] -- "oyuncu listesi" --> P2
+R22[(D2 Antrenmanlar)] -- "antrenman" --> P2
+P2 -- "katılım kaydı" --> W23[(D3 Katılımlar)]
+P1([1.0 Oyuncu ve Program Yönetimi])
+AN1i[Antrenör] -- "oyuncu, antrenman ve maç bilgisi" --> P1
+P1 -- "oyuncu kaydı" --> W11[(D1 Oyuncular)]
+P1 -- "antrenman planı" --> W12[(D2 Antrenmanlar)]
+P1 -- "maç kaydı" --> W15[(D5 Maç ve Kadro)]
