@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-03 Antrenman ve Maç Programı — Anadolu Yıldız SK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004220',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#165B33',
+        'light-on-primary-container': '#8DD19E',
+        'light-secondary': '#4B6450',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CDEAD0',
+        'light-on-secondary-container': '#516A56',
+        'light-tertiary': '#63232D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#803943',
+        'light-on-tertiary-container': '#FFABB4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191D19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#F8FAF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EE',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E6E9E3',
+        'light-surface-container-highest': '#E0E3DD',
+        'light-on-surface': '#191D19',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#707970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312D',
+        'light-inverse-on-surface': '#EFF2EB',
+        'light-inverse-primary': '#92D6A3',
+        'dark-primary': '#92D6A3',
+        'dark-on-primary': '#00391B',
+        'dark-primary-container': '#165B33',
+        'dark-on-primary-container': '#8DD19E',
+        'dark-secondary': '#B2CEB5',
+        'dark-on-secondary': '#1E3524',
+        'dark-secondary-container': '#364F3C',
+        'dark-on-secondary-container': '#A4BFA7',
+        'dark-tertiary': '#FFB2B9',
+        'dark-on-tertiary': '#591A25',
+        'dark-tertiary-container': '#803943',
+        'dark-on-tertiary-container': '#FFABB4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E0E3DD',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#363A36',
+        'dark-surface-container-lowest': '#0B0F0C',
+        'dark-surface-container-low': '#191D19',
+        'dark-surface-container': '#1D211D',
+        'dark-surface-container-high': '#272B27',
+        'dark-surface-container-highest': '#323632',
+        'dark-on-surface': '#E0E3DD',
+        'dark-surface-variant': '#404941',
+        'dark-on-surface-variant': '#C0C9BE',
+        'dark-outline': '#8A9389',
+        'dark-outline-variant': '#404941',
+        'dark-inverse-surface': '#E0E3DD',
+        'dark-inverse-on-surface': '#2E312D',
+        'dark-inverse-primary': '#286B41',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-light-primary-container text-light-on-primary flex flex-col p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="mb-gutter-xl">
+        <a href="../e-01-ana-panel/E01AnaPanel.html" class="block">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary">Anadolu Yıldız SK</span>
+        </a>
+      </div>
+      <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
+        <a href="../e-01-ana-panel/E01AnaPanel.html" class="px-gutter-md py-gutter-sm rounded text-light-on-primary hover:bg-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Ana Panel</span>
+        </a>
+        <a href="../e-02-oyuncular/E02Oyuncular.html" class="px-gutter-md py-gutter-sm rounded text-light-on-primary hover:bg-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Oyuncular</span>
+        </a>
+        <a href="../e-03-program/E03AntrenmanVeMacProgrami.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Program</span>
+        </a>
+        <a href="../e-05-saglik-kayitlari/E05SaglikKayitlari.html" class="px-gutter-md py-gutter-sm rounded text-light-on-primary hover:bg-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Sağlık</span>
+        </a>
+        <a href="../e-06-mac-kadrosu/E06MacKadrosu.html" class="px-gutter-md py-gutter-sm rounded text-light-on-primary hover:bg-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Maç Kadrosu</span>
+        </a>
+        <a href="../e-08-mac-uygunluk-raporu/E08MacUygunlukRaporu.html" class="px-gutter-md py-gutter-sm rounded text-light-on-primary hover:bg-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Raporlar</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-page-margin max-w-5xl">
+      <header class="mb-gutter-lg">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">E-03 Antrenman ve Maç Programı</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Rol: Antrenör</p>
+      </header>
+
+      <!-- Antrenmanlar Section -->
+      <section aria-label="Antrenmanlar" class="flex flex-col gap-gutter-sm mb-gutter-lg">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Antrenmanlar</h2>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-secondary-container text-light-on-surface">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg border-b border-light-outline-variant"><span data-design-text-token="label-lg">tarih</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg border-b border-light-outline-variant"><span data-design-text-token="label-lg">saat</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg border-b border-light-outline-variant"><span data-design-text-token="label-lg">saha</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg border-b border-light-outline-variant"><span data-design-text-token="label-lg">antrenman_turu</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">2026-12-15</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">18:00</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Kulüp Sahası</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">KONDISYON</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">2026-12-17</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">18:00</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Kulüp Sahası</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">TAKTIK</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">2026-12-19</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">18:00</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Kulüp Sahası</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">TEKNIK</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">2026-12-22</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">18:00</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Kulüp Sahası</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">KONDISYON</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">2026-12-24</span></td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">18:00</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Kulüp Sahası</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">TAKTIK</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Maçlar Section -->
+      <section aria-label="Maçlar" class="flex flex-col gap-gutter-sm mb-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Maçlar</h2>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-secondary-container text-light-on-surface">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg border-b border-light-outline-variant"><span data-design-text-token="label-lg">mac_tarihi</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg border-b border-light-outline-variant"><span data-design-text-token="label-lg">rakip</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg border-b border-light-outline-variant"><span data-design-text-token="label-lg">mac_yeri</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-lg border-b border-light-outline-variant"><span data-design-text-token="label-lg">mac_turu</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">2026-12-27</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Porsuk Gençlik</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">IC SAHA</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">LIG</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">2027-01-03</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Odunpazarı İdman</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">DEPLASMAN</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">LIG</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums text-light-on-surface"><span data-design-text-token="mono-sm">2027-01-10</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Bozkır SK</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">IC SAHA</span></td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">KUPA</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Yeni Antrenman</span>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Yeni Maç</span>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <a href="../e-04-yoklama/E04Yoklama.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Yoklama Al</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
